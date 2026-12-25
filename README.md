@@ -2,6 +2,11 @@
 
 **Real-time voice isolation for Discord, games and recordings. Your voice gets through; the room doesn't.**
 
+### [Download VoiceLab.exe for Windows](https://github.com/yousif-mohamed1/Purevox/releases/latest/download/VoiceLab.exe)
+
+About 89 MB, nothing to install. The app isn't code-signed, so Windows SmartScreen may warn you the first time.
+For Discord you also need VB-CABLE: see [Requirements](#requirements).
+
 ![Purevox live: your voice in orange, someone else muted in blue](docs/images/live.png)
 
 Purevox sits between your microphone and your apps. While you talk, it removes background noise and room echo, learns
