@@ -1,0 +1,36 @@
+[package]
+name = "voice-lab"
+version = "0.2.0"
+edition = "2021"
+
+[lib]
+name = "voice_lab"
+
+[[bin]]
+name = "VoiceLab"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+deep_filter = { git = "https://github.com/Rikorose/DeepFilterNet", tag = "v0.5.6", default-features = false, features = ["tract", "default-model"] }
+ndarray = "0.15"
+realfft = "3"
+tract-onnx = "0.19"
+rayon = "1"
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "accesskit"] }
+rfd = { version = "0.18", default-features = false }
+cpal = "0.18"
+hound = "3"
+ropus = "0.14"
+symphonia = { version = "0.5", features = ["mp3", "aac", "isomp4", "alac", "mkv"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "off"
+strip = true
+
+[profile.dev]
+opt-level = 2

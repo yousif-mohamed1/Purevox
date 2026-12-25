@@ -1,0 +1,10 @@
+target/
+models/ecapa/
+__pycache__/
+*.exe
+
+# Never commit recordings
+*.wav
+*.mp3
+*.ogg
+*.m4a
