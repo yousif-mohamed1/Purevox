@@ -1,15 +1,36 @@
 # Purevox
 
-Purevox: real-time voice isolation that strips away background noise using DeepFilter, leaving just your clear, pure voice
+**Real-time voice isolation for Discord, games and recordings. Your voice gets through; the room doesn't.**
 
-A Windows app written in Rust. It cleans your microphone while you talk on Discord, mutes other people near you, and
-can make your voice deeper. It also works on recordings. Everything runs on your PC: no internet, no Python.
+![Purevox live: your voice in orange, someone else muted in blue](docs/images/live.png)
+
+Purevox sits between your microphone and your apps. While you talk, it removes background noise and room echo, learns
+your voice, and mutes other people near you. If you like, it also makes your voice deeper. Everything runs on your own
+PC: nothing is uploaded, and there is no account and no Python to install.
+
+- **Noise removal:** DeepFilterNet3 cleans fans, keyboards and street noise, even from a quiet laptop microphone.
+- **Your voice only:** it learns your voice in about 10 seconds, and can learn a second person to mute.
+- **Deep voice:** lower the pitch and add warmth with two sliders, while you talk.
+- **Live or recorded:** use it as a microphone in Discord, or clean an audio or video file and save the result.
+- **Light:** one Windows program written in Rust, adding about 100 ms of delay (estimated).
+
+## Requirements
+
+- **Windows 10 or 11, 64-bit** (tested on Windows 10).
+- **For live use in Discord: [VB-CABLE](https://vb-audio.com/Cable/)**, a free virtual audio driver. Windows apps can't
+  hand sound to each other as a microphone, so VB-CABLE carries it: Purevox sends your cleaned voice to `CABLE Input`,
+  and Discord uses `CABLE Output` as its microphone.
+- **For recordings: nothing else.** Cleaning files works without VB-CABLE.
+
+## The app
+
+![Deep voice and isolation controls](docs/images/controls.png)
 
 The app inside is still called **Voice Lab** (`VoiceLab.exe`).
 
 ## Use it live in Discord
 
-You need the free [VB-CABLE](https://vb-audio.com/Cable/) driver.
+Install VB-CABLE first (see [Requirements](#requirements)).
 
 1. Choose your **Microphone** and leave **Send to** on `CABLE Input`.
 2. Click **Learn my voice** and talk alone for about 10 seconds.
@@ -24,6 +45,8 @@ A microphone close to your mouth helps more than any setting.
 Open the **Recording** tab and choose a file (MP3, WAV, OGG, Opus, M4A, FLAC, MP4, MKV or WebM), or run:
 
     VoiceLab.exe --cli recording.mp3 output_folder
+
+![A recording: main speaker in orange, other people in blue](docs/images/recording.png)
 
 ## How it works
 
